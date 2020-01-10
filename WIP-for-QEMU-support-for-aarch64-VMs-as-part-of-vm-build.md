@@ -1,0 +1,25 @@
+This page has details on how to try out the current WIP aarch64 support in vm-build.
+
+We added aaarch64 VM support to the existing vm-build infrastructure.
+This allows use of these VMs to build and test qemu.
+We also added an optional config file, which allows for configuring the
+VM in nonstandard ways.
+
+Note that this support is also being used by the lisa-qemu integration (https://github.com/rf972/lisa-qemu) in order to
+enable easier testing and debug of varied hardware architectures.
+
+To try this out you can see the available VMs via:
+
+$ make vm-help
+
+vm-build-ubuntu.aarch64         - Build QEMU in ubuntu aarch64 VM
+vm-build-centos.aarch64         - Build QEMU in CentOS aarch64 VM
+QEMU_CONFIG=/path/conf.yml      - Change path to VM configuration .yml file.
+                                  See config_example.yml for file format details.
+
+# To create the VM and build qemu inside it:
+$ make vm-build-ubuntu.aarch64
+
+# or to make the VM and ssh into it: 
+$ make vm-boot-ssh-ubuntu.aarch64
+
