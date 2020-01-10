@@ -4,6 +4,8 @@ We added aaarch64 VM support to the existing vm-build infrastructure.
 This allows use of these VMs to build and test qemu.
 We also added an optional config file, which allows for configuring the
 VM in nonstandard ways.
+Although we plan to work to get this into mainline QEMU, The current WIP for this project is here:
+https://github.com/rf972/qemu/tree/aarch64vm_v0.1 
 
 Note that this support is also being used by the lisa-qemu integration (https://github.com/rf972/lisa-qemu) in order to
 enable easier testing and debug of varied hardware architectures.
