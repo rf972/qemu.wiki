@@ -19,9 +19,13 @@ vm-build-centos.aarch64         - Build QEMU in CentOS aarch64 VM
 QEMU_CONFIG=/path/conf.yml      - Change path to VM configuration .yml file.
                                   See config_example.yml for file format details.
 
-# To create the VM and build qemu inside it:
-$ make vm-build-ubuntu.aarch64
+# To create the VM and build qemu inside it:<BR>
+`$ make vm-build-ubuntu.aarch64`
 
-# or to make the VM and ssh into it: 
-$ make vm-boot-ssh-ubuntu.aarch64
+# or to make the VM and ssh into it: <BR>
+`$ make vm-boot-ssh-ubuntu.aarch64`
 
+# Configuration yaml
+We also support providing a configuration yaml file.  This allows passing specific arguments to qemu to configure the hardware.  For example, in our config_example.yaml, we configure a 4 NUMA node topology.
+To use a specific configuration, just provide the configuration YAML like so:<br>
+`$ QEMU_CONFIG=../tests/vm/config_default.yml make vm-boot-ssh-ubuntu.aarch64`
